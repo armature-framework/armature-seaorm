@@ -5,8 +5,8 @@ edition = "2024"
 rust-version = "1.100"
 authors = ["Joseph Quinn <quinn.josephr@proton.me>"]
 license = "Apache-2.0"
-repository = "https://github.com/quinnjr/armature-seaorm"
-homepage = "https://quinnjr.github.io/armature"
+repository = "https://github.com/armature-framework/armature-seaorm"
+homepage = "https://armature-framework.github.io/armature"
 description = "SeaORM database integration for the Armature framework"
 keywords = ["seaorm", "database", "orm", "async", "sql"]
 categories = ["database", "web-programming", "asynchronous"]
@@ -57,5 +57,7 @@ log = "0.4"
 [dev-dependencies]
 cargo-husky = { version = "1.5", default-features = false, features = ["user-hooks"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
-armature-testkit = { path = "../armature-testkit", features = ["containers"] }
+# Unpublished, so it comes from git. A path to a sibling checkout stops
+# Dependabot from reading this manifest. Cargo drops the entry on publish.
+armature-testkit = { git = "https://github.com/armature-framework/armature-testkit", branch = "develop", features = ["containers"] }
 
